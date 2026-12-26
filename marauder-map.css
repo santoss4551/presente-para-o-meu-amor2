@@ -1,0 +1,247 @@
+.marauder-card {
+  width: min(96%, 1000px);
+  min-height: 0;
+  max-height: calc(100svh - 104px);
+  overflow: auto;
+  padding: 14px 22px 12px;
+  color: #32291e;
+  border: 5px double #81683d;
+  background: linear-gradient(135deg, #e4d4ad, #cdb987 58%, #ddcba2);
+  box-shadow: 0 20px 60px #0009, inset 0 0 55px #70562d44;
+}
+
+.marauder-card .subtitle {
+  margin: 0;
+  color: #665338;
+  font-size: .62rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.marauder-card h2 {
+  margin: 0 0 6px;
+  color: #392c1e;
+  font-size: 1.7rem;
+}
+
+.marauder-clue {
+  max-width: 760px;
+  min-height: 36px;
+  margin: 0 auto 5px;
+  padding: 7px 12px;
+  border-block: 1px solid #8d754c;
+  color: #473924;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.marauder-map {
+  position: relative;
+  width: min(100%, 850px);
+  aspect-ratio: 1.43;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #93774a;
+  background: radial-gradient(ellipse at 50% 50%, #e5d7b7 0, #d6c49c 67%, #c4ac7c 100%);
+  box-shadow: inset 0 0 40px #684b2638;
+}
+
+.marauder-map::before {
+  position: absolute;
+  inset: 3%;
+  border: 1px solid #836a4255;
+  content: '';
+  pointer-events: none;
+}
+
+.marauder-map::after {
+  position: absolute;
+  right: 3%;
+  bottom: 2%;
+  color: #715a37;
+  content: 'HOGWARTS  ·  CORREDORES E PASSAGENS';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: .56rem;
+  letter-spacing: .1em;
+  pointer-events: none;
+}
+
+.marauder-paths {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.marauder-path {
+  fill: none;
+  stroke: #715a37;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  stroke-width: 5;
+  opacity: .76;
+}
+
+.marauder-node {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  width: clamp(65px, 10vw, 95px);
+  min-height: 42px;
+  padding: 3px;
+  transform: translate(-50%, -50%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 0;
+  background: transparent;
+  color: #463821;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.node-symbol {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #82683c;
+  border-radius: 50%;
+  background: #e6d8b7;
+  box-shadow: 0 2px 6px #553d2444;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  place-items: center;
+}
+
+.node-label {
+  max-width: 100%;
+  padding: 2px 4px;
+  background: #e4d4adcc;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(.54rem, 1.05vw, .76rem);
+  font-weight: 700;
+  line-height: 1.05;
+  text-align: center;
+}
+
+.marauder-node:hover .node-symbol,
+.marauder-node:focus-visible .node-symbol {
+  outline: 2px solid #8b6b34;
+  outline-offset: 2px;
+}
+
+.marauder-node.current .node-symbol {
+  border-color: #542b32;
+  background: #542b32;
+  box-shadow: 0 0 0 4px #542b3233;
+  color: #f0d9a0;
+}
+
+.marauder-node.collected .node-symbol {
+  background: #9b7e42;
+  color: #fff1ca;
+}
+
+.marauder-marker {
+  position: absolute;
+  z-index: 4;
+  width: 13px;
+  height: 13px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #f2dba4;
+  border-radius: 50%;
+  background: #542b32;
+  box-shadow: 0 0 0 3px #542b3266;
+  pointer-events: none;
+  transition: left .25s, top .25s;
+}
+
+.marauder-footer {
+  display: flex;
+  max-width: 850px;
+  margin: 5px auto 0;
+  justify-content: space-between;
+  color: #604d30;
+  font-size: .57rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.marauder-feedback {
+  max-width: 850px;
+  min-height: 16px;
+  margin: 4px auto 0;
+  color: #4a3a24;
+  font-size: .7rem;
+}
+
+@media (max-width: 700px) {
+  .marauder-card {
+    width: 96%;
+    max-height: calc(100svh - 82px);
+    padding: 10px 9px 8px;
+    border-width: 3px;
+  }
+
+  .marauder-card h2 {
+    margin-bottom: 4px;
+    font-size: 1.35rem;
+  }
+
+  .marauder-card .subtitle {
+    font-size: .52rem;
+  }
+
+  .marauder-clue {
+    min-height: 38px;
+    margin-bottom: 4px;
+    padding: 5px 6px;
+    font-size: .88rem;
+    line-height: 1.12;
+  }
+
+  .marauder-map {
+    aspect-ratio: 1.05;
+  }
+
+  .marauder-map::after {
+    font-size: .43rem;
+  }
+
+  .marauder-node {
+    width: clamp(57px, 18vw, 76px);
+    min-height: 38px;
+  }
+
+  .node-symbol {
+    width: 20px;
+    height: 20px;
+    font-size: 1rem;
+  }
+
+  .node-label {
+    padding: 1px 2px;
+    font-size: clamp(.51rem, 2.4vw, .66rem);
+  }
+
+  .marauder-path {
+    stroke-dasharray: 2 13;
+    stroke-width: 7;
+  }
+
+  .marauder-footer {
+    font-size: .52rem;
+  }
+
+  .marauder-feedback {
+    font-size: .65rem;
+    line-height: 1.15;
+  }
+
+  .game-area {
+    padding: 7px;
+  }
+}

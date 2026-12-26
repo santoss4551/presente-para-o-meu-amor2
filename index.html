@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#17191d">
+  <title>Hogwarts Express — Maria</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="letter-responsive.css">
+  <link rel="stylesheet" href="photos.css">
+  <link rel="stylesheet" href="marauder-map.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <div id="particles" aria-hidden="true"></div>
+
+  <main id="app">
+    <section id="letterScreen" class="screen active dark-screen">
+      <div class="stars"></div>
+      <div class="letter-wrap">
+        <article class="letter" id="letter">
+          <div class="wax-seal"><span>H</span></div>
+          <div class="letter-inner">
+            <header>
+              <p class="crest-title">ESCOLA DE MAGIA E BRUXARIA</p>
+              <h1>HOGWARTS</h1>
+            </header>
+            <div id="letterBody" class="letter-body">
+              <p>Prezada Maria Eduarda,</p>
+              <p>Temos o prazer de informar que você foi aceita na Escola de Magia e Bruxaria de Hogwarts.</p>
+              <p>Sua presença é aguardada para uma experiência muito especial.</p>
+              <p>Prepare seus pertences. Sua viagem está prestes a começar.</p>
+              <p class="signature">Atenciosamente,<br><strong>Minerva McGonagall</strong><br>Diretora de Hogwarts</p>
+            </div>
+            <button id="openLetter" class="gold-button" type="button">ABRIR CARTA</button>
+            <button id="acceptInvite" class="gold-button hidden" type="button">ACEITAR CONVITE</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="ticketScreen" class="screen dark-screen">
+      <div class="scene-title"><span>I</span><p>O ingresso chegou</p></div>
+      <article class="ticket">
+        <div class="ticket-main">
+          <p class="ticket-kicker">EXPRESSO DE HOGWARTS</p>
+          <h2>Maria Eduarda</h2>
+          <dl>
+            <div><dt>Destino</dt><dd>Hogwarts</dd></div>
+            <div><dt>Partida</dt><dd>Plataforma 9¾</dd></div>
+            <div><dt>Classe</dt><dd>Primeira classe</dd></div>
+          </dl>
+        </div>
+        <aside class="ticket-status">
+          <span>01</span>
+          <p>Embarque autorizado</p>
+        </aside>
+      </article>
+      <button class="gold-button next-button" data-go="platformScreen" type="button">IR PARA A PLATAFORMA</button>
+    </section>
+
+    <section id="platformScreen" class="screen platform-screen">
+      <div class="clock"><span id="clockText">11:00</span></div>
+      <div class="platform-sign">PLATAFORMA 9¾</div>
+      <div class="luggage luggage-a"></div><div class="luggage luggage-b"></div>
+      <div class="train"><div class="boiler"></div><div class="cab"></div><div class="coal"></div><div class="cars"></div></div>
+      <div class="smoke smoke-a"></div><div class="smoke smoke-b"></div>
+      <div class="platform-copy"><p>Plataforma 9¾</p><h2>O trem está pronto</h2></div>
+      <button class="gold-button next-button" data-go="journeyScreen" type="button">EMBARCAR NO EXPRESSO</button>
+    </section>
+
+    <section id="journeyScreen" class="screen journey-screen">
+      <div class="window-scenery">
+        <div class="moon"></div><div class="trees"></div><div class="hills"></div>
+      </div>
+      <div class="journey-vignette"></div>
+      <p id="journeyText">A jornada começou...</p>
+    </section>
+
+    <section id="arrivalScreen" class="screen arrival-screen">
+      <div class="castle"><div class="tower t1"></div><div class="tower t2"></div><div class="keep"></div><div class="tower t3"></div></div>
+      <div class="lake"></div>
+      <div class="arrival-copy">
+        <p>Depois de uma longa viagem, finalmente chegamos.</p>
+        <h2>Hogwarts está esperando por você, Maria.</h2>
+        <p>Mas antes de descobrir todos os seus segredos, existem coisas que você precisa encontrar...</p>
+      </div>
+      <button class="gold-button next-button" data-go="mapScreen" type="button">ENTRAR EM HOGWARTS</button>
+    </section>
+
+    <section id="mapScreen" class="screen map-screen">
+      <header class="map-header">
+        <div><p>Mapa de Hogwarts</p><h2>Escolha um local</h2></div>
+        <button id="inventoryButton" class="inventory-button" type="button">Inventário <span id="inventoryCount">0/5</span></button>
+      </header>
+      <div class="castle-map">
+        <div class="map-stars"></div>
+        <button class="location location-1" data-game="hat" type="button"><span>♛</span><b>Salão Principal</b><small>Chapéu Seletor</small></button>
+        <button class="location location-2" data-game="spells" type="button"><span>✦</span><b>Sala de Feitiços</b><small>Jogo da memória</small></button>
+        <button class="location location-3" data-game="library" type="button"><span>▣</span><b>Biblioteca</b><small>Enigmas secretos</small></button>
+        <button class="location location-4" data-game="quidditch" type="button"><span>◉</span><b>Campo de Quadribol</b><small>Capture o pomo</small></button>
+        <button class="location location-5" data-game="maze" type="button"><span>⌗</span><b>Corredor Secreto</b><small>Mapa do Maroto</small></button>
+        <div id="secretDoor" class="secret-door hidden"><div class="door-ring">✧</div><p>Porta Secreta</p></div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen">
+      <header class="game-header"><button id="backToMap" type="button">← Voltar ao mapa</button><p id="gameTitle"></p><button id="gameInventory" type="button">Inventário <span id="gameCount">0/5</span></button></header>
+      <div id="gameArea" class="game-area"></div>
+    </section>
+
+    <section id="finalScreen" class="screen final-screen">
+      <div class="final-stars"></div>
+      <div class="moon-window"></div>
+      <div class="floating-candles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <article id="finalEnvelope" class="final-envelope">
+        <div class="photo-frame">
+          <img id="couplePhoto" src="fotos/WhatsApp%20Image%202026-10-29%20at%2010.05.53%20PM.jpeg" alt="Maria e seu namorado juntos" decoding="async">
+          <button id="previousPhoto" class="photo-nav photo-previous" type="button" aria-label="Ver foto anterior">‹</button>
+          <button id="nextPhoto" class="photo-nav photo-next" type="button" aria-label="Ver próxima foto">›</button>
+          <span id="photoCount" class="photo-count" aria-live="polite">1 / 3</span>
+        </div>
+        <button id="openEnvelope" type="button"><span>✉</span><b>Uma carta para Maria</b></button>
+      </article>
+      <article id="loveLetter" class="love-letter hidden">
+        <p class="love-kicker">Maria,</p>
+        <div id="typedLoveText" aria-live="polite"></div>
+        <p class="love-ending">Feliz aniversário minha princesa!</p>
+      </article>
+      <button id="resetProgress" class="reset-button" type="button">Recomeçar aventura</button>
+    </section>
+  </main>
+
+  <aside id="inventoryPanel" class="inventory-panel" aria-hidden="true">
+    <button id="closeInventory" class="close-panel" type="button">×</button>
+    <p class="panel-kicker">Inventário mágico</p>
+    <h2><span id="panelCount">0</span>/5 itens</h2>
+    <div class="inventory-grid">
+      <div class="item" data-item="hat"><div>♛</div><p>Brasão</p></div>
+      <div class="item" data-item="spells"><div>✦</div><p>Varinha</p></div>
+      <div class="item" data-item="library"><div>▣</div><p>Livro secreto</p></div>
+      <div class="item" data-item="quidditch"><div>◉</div><p>Pomo de Ouro</p></div>
+      <div class="item" data-item="maze"><div>⌗</div><p>Mapa do Maroto</p></div>
+    </div>
+  </article>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

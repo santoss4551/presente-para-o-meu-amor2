@@ -1,0 +1,62 @@
+.photo-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-frame #couplePhoto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 34px;
+  height: 42px;
+  transform: translateY(-50%);
+  border: 1px solid #d8c49a;
+  border-radius: 2px;
+  background: #17191dcc;
+  color: #f1e5c9;
+  cursor: pointer;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  line-height: 1;
+  place-items: center;
+}
+
+.final-envelope .photo-nav {
+  width: 34px;
+  height: 42px;
+  min-height: 0;
+  padding: 0;
+}
+
+.photo-nav:hover,
+.photo-nav:focus-visible {
+  background: #542b32ee;
+}
+
+.photo-previous {
+  left: 8px;
+}
+
+.photo-next {
+  right: 8px;
+}
+
+.photo-count {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 7px;
+  border: 1px solid #d8c49a88;
+  background: #17191dcc;
+  color: #f1e5c9;
+  font-size: .65rem;
+  letter-spacing: .08em;
+}

@@ -1,0 +1,47 @@
+.love-letter {
+  width: min(600px, calc(100vw - 28px));
+  max-height: calc(100svh - 32px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  overflow-wrap: anywhere;
+}
+
+#typedLoveText p {
+  margin: 0 0 1rem;
+}
+
+@media (max-width: 700px) {
+  .love-letter {
+    width: calc(100vw - 24px);
+    max-height: calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+    padding: clamp(18px, 5vw, 28px);
+    font-size: 1rem;
+  }
+
+  .love-letter #typedLoveText {
+    min-height: 0;
+    font-size: clamp(1.08rem, 4vw, 1.3rem);
+    line-height: 1.45;
+  }
+
+  .love-kicker {
+    margin-top: 0;
+  }
+
+  .love-ending {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-height: 520px) and (max-width: 900px) {
+  .love-letter {
+    max-height: calc(100svh - 16px);
+    padding-block: 12px;
+  }
+
+  .love-letter #typedLoveText {
+    font-size: 1rem;
+  }
+}
